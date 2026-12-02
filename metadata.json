@@ -1,0 +1,6 @@
+{
+  "name": "Absensi HM",
+  "description": "Aplikasi absensi kegiatan, kontrol malam, piket, pelanggaran, dan data santri Pondok Pesantren Hidayatul Mutaallimin tahun pelajaran 2026/2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

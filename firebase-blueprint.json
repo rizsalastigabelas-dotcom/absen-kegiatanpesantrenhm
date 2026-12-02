@@ -1,0 +1,217 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna akun Kiai atau Pengurus Pondok Pesantren Hidayatul Mutaallimin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID pengguna." },
+        "pondokId": { "type": "string", "description": "ID pondok (hidayatul_mutaallimin)." },
+        "displayName": { "type": "string", "description": "Nama lengkap pengguna." },
+        "email": { "type": "string", "description": "Email Google pengguna." },
+        "role": { "type": "string", "enum": ["kiai", "pengurus"], "description": "Peran akses pengguna." },
+        "jabatan": { "type": "string", "description": "Jabatan kepengurusan atau pengasuh." },
+        "active": { "type": "boolean", "description": "Status aktif akun." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp pembuatan akun." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp pembaruan terakhir." }
+      },
+      "required": ["userId", "pondokId", "displayName", "email", "role", "jabatan", "active", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Dokumen penunjukan hak akses Kiai/Pengasuh untuk UID tertentu.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID pengguna yang diberi hak akses Kiai." },
+        "email": { "type": "string", "description": "Email pengguna." },
+        "grantedBy": { "type": "string", "description": "UID Kiai yang memberikan akses." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp pemberian akses." }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Pengaturan modul aktif, tahun pelajaran, dan daftar UID Kiai tambahan.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "namaPondok": { "type": "string" },
+        "tahunPelajaran": { "type": "string" },
+        "absenUstadzEnabled": { "type": "boolean" },
+        "rondaEnabled": { "type": "boolean" },
+        "kontrolMalamEnabled": { "type": "boolean" },
+        "izinSantriEnabled": { "type": "boolean" },
+        "pelanggaranEnabled": { "type": "boolean" },
+        "kiaiUids": { "type": "array" },
+        "updatedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "pondokId", "namaPondok", "tahunPelajaran", "absenUstadzEnabled",
+        "rondaEnabled", "kontrolMalamEnabled", "izinSantriEnabled", "pelanggaranEnabled",
+        "kiaiUids", "updatedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "Santri": {
+      "title": "Santri",
+      "description": "Data induk santri lengkap dengan kelas madrasah, kelas formal, kamar, dan jadwal piket.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "nama": { "type": "string" },
+        "nis": { "type": "string" },
+        "gender": { "type": "string", "enum": ["Putra", "Putri"] },
+        "kelasMadrasah": { "type": "string" },
+        "kelasFormal": { "type": "string" },
+        "kamar": { "type": "string" },
+        "hariPiket": { "type": "string" },
+        "namaWali": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pondokId", "nama", "gender", "kelasMadrasah", "kelasFormal", "kamar", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Ustadz": {
+      "title": "Ustadz",
+      "description": "Data induk Ustadz/Guru Madin Pondok Pesantren Hidayatul Mutaallimin.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "nama": { "type": "string" },
+        "mapelMadin": { "type": "string" },
+        "kelasAjar": { "type": "string" },
+        "jadwalHari": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pondokId", "nama", "mapelMadin", "kelasAjar", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "JadwalPiket": {
+      "title": "JadwalPiket",
+      "description": "Jadwal ronda atau piket jaga malam santri/pengurus.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "hari": { "type": "string" },
+        "namaPos": { "type": "string" },
+        "jamShift": { "type": "string" },
+        "koordinator": { "type": "string" },
+        "petugasNames": { "type": "array" },
+        "active": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pondokId", "hari", "namaPos", "jamShift", "koordinator", "petugasNames", "active", "createdBy", "createdAt", "updatedAt"]
+    },
+    "CustomFeature": {
+      "title": "CustomFeature",
+      "description": "Menu atau fitur kegiatan tambahan yang dibuat dan diatur oleh Kiai.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "judul": { "type": "string" },
+        "deskripsi": { "type": "string" },
+        "kategori": { "type": "string" },
+        "butuhFoto": { "type": "boolean" },
+        "butuhPilihSantri": { "type": "boolean" },
+        "checklistItems": { "type": "array" },
+        "active": { "type": "boolean" },
+        "urutan": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["pondokId", "judul", "kategori", "butuhFoto", "butuhPilihSantri", "checklistItems", "active", "urutan", "createdBy", "createdAt", "updatedAt"]
+    },
+    "LaporanKegiatan": {
+      "title": "LaporanKegiatan",
+      "description": "Catatan absen ustadz, ronda malam, kontrol malam, izin pulang/sakit, pelanggaran santri, dan laporan fitur kustom.",
+      "type": "object",
+      "properties": {
+        "pondokId": { "type": "string" },
+        "tahunPelajaran": { "type": "string" },
+        "pengurusId": { "type": "string" },
+        "pengurusNama": { "type": "string" },
+        "kiaiUids": { "type": "array" },
+        "jenisLaporan": {
+          "type": "string",
+          "enum": ["absen_ustadz", "ronda_malam", "kontrol_malam", "izin_pulang", "pulang_sakit", "sakit_pondok", "pelanggaran", "kustom"]
+        },
+        "customFeatureId": { "type": "string" },
+        "customFeatureJudul": { "type": "string" },
+        "tanggalLabel": { "type": "string" },
+        "waktuLabel": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetNama": { "type": "string" },
+        "targetKelas": { "type": "string" },
+        "statusUtama": { "type": "string" },
+        "posAtauKategori": { "type": "string" },
+        "lamaHari": { "type": "integer" },
+        "tanggalKembali": { "type": "string" },
+        "gerbangPutriTerkunci": { "type": "boolean" },
+        "santriTidur23": { "type": "boolean" },
+        "lampuDimatikan": { "type": "boolean" },
+        "tidakAdaMasyarakatLuar": { "type": "boolean" },
+        "santriTidakKeluyuran": { "type": "boolean" },
+        "santriTidakGaduh": { "type": "boolean" },
+        "amanahDilaksanakan": { "type": "boolean" },
+        "checklistHasil": { "type": "array" },
+        "catatan": { "type": "string" },
+        "fotoBuktiNames": { "type": "array" },
+        "fotoBuktiUris": { "type": "array" },
+        "ditinjauKiai": { "type": "boolean" },
+        "catatanKiai": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "pondokId", "tahunPelajaran", "pengurusId", "pengurusNama", "kiaiUids",
+        "jenisLaporan", "tanggalLabel", "waktuLabel", "targetNama", "statusUtama",
+        "lamaHari", "gerbangPutriTerkunci", "santriTidur23", "lampuDimatikan",
+        "tidakAdaMasyarakatLuar", "santriTidakKeluyuran", "santriTidakGaduh",
+        "amanahDilaksanakan", "checklistHasil", "catatan", "fotoBuktiNames",
+        "fotoBuktiUris", "ditinjauKiai", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil pengguna akun Kiai dan Pengurus."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Daftar UID dengan hak akses Kiai tambahan."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Konfigurasi fitur aktif dan tahun pelajaran (dokumen main)."
+    },
+    "/santri/{santriId}": {
+      "schema": { "$ref": "#/entities/Santri" },
+      "description": "Master data santri."
+    },
+    "/ustadz/{ustadzId}": {
+      "schema": { "$ref": "#/entities/Ustadz" },
+      "description": "Master data ustadz/guru madin."
+    },
+    "/jadwal_piket/{jadwalId}": {
+      "schema": { "$ref": "#/entities/JadwalPiket" },
+      "description": "Master data jadwal ronda/piket malam."
+    },
+    "/custom_features/{featureId}": {
+      "schema": { "$ref": "#/entities/CustomFeature" },
+      "description": "Fitur atau menu kustom yang ditambahkan Kiai."
+    },
+    "/laporan_kegiatan/{laporanId}": {
+      "schema": { "$ref": "#/entities/LaporanKegiatan" },
+      "description": "Catatan absen, kontrol malam, izin, sakit, pelanggaran, dan laporan kustom."
+    }
+  }
+}
